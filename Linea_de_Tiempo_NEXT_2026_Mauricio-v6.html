@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Ruta NEXT 2026 — Mauricio Rosales Gabriel</title>
+  <style>
+    :root {
+      /* Paleta Oficial Congreso NEXT UTXJ - Editorial Tech & Glassmorphism */
+      --bg: #08090d;
+      --bg-elevated: #10131a;
+      --bg-card: rgba(18, 22, 31, 0.78);
+      --bg-card-hover: rgba(24, 29, 41, 0.92);
+      --surface: #181d29;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+
+      /* Acentos Institucionales NEXT 2026 */
+      --crimson: #9e1b24;
+      --crimson-bright: #f43f5e;
+      --crimson-soft: rgba(158, 27, 36, 0.22);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(158, 27, 36, 0.28), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 25%, rgba(16, 185, 129, 0.12), transparent),
+        radial-gradient(ellipse 50% 40% at 10% 70%, rgba(158, 27, 36, 0.12), transparent),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 5rem;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--emerald-bright), var(--cyan));
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Header */
+    header {
+      position: relative;
+      padding: 3.25rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16, 19, 26, 0.85) 0%, rgba(8, 9, 13, 0.95) 100%);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(158, 27, 36, 0.25);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px var(--emerald-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.65; }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(115deg, #ffffff 25%, #fecdd3 65%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .student-meta span strong {
+      color: #f1f5f9;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      min-width: 240px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff, var(--emerald-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Commitment Manifesto Card */
+    .commitment-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(24, 18, 26, 0.88), rgba(16, 22, 32, 0.88));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 2rem;
+      margin: 2rem auto 1.75rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .commitment-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--crimson-bright), var(--emerald-bright));
+    }
+
+    .commitment-card h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fda4af;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .commitment-card p {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* Floating Glass Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: rgba(16, 19, 26, 0.82);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0.65rem 0.95rem;
+      margin-bottom: 3rem;
+      position: sticky;
+      top: 0.9rem;
+      z-index: 30;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(8, 9, 13, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .filter-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--crimson), #be123c);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(158, 27, 36, 0.45);
+    }
+
+    .search-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+
+    .search-input {
+      background: rgba(8, 9, 13, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.46rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      width: 100%;
+      max-width: 240px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+    }
+
+    .action-btn {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 0.46rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.secondary {
+      background: var(--crimson-soft);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .action-btn.secondary:hover {
+      background: rgba(158, 27, 36, 0.38);
+    }
+
+    /* ============================================================
+       INNOVATIVE DUAL-TRACK TIMELINE ARCHITECTURE
+       ============================================================ */
+    .timeline {
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    /* Central Glowing Spine */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(
+        180deg,
+        var(--crimson-bright) 0%,
+        var(--emerald-bright) 35%,
+        var(--cyan) 70%,
+        var(--crimson-bright) 100%
+      );
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    /* Day Chapter Header (Full-Span Bridge across Spine) */
+    .day-divider {
+      position: relative;
+      z-index: 5;
+      margin: 3.25rem 0 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .day-divider:first-child {
+      margin-top: 0;
+    }
+
+    .day-banner {
+      width: 100%;
+      max-width: 820px;
+      background: linear-gradient(120deg, rgba(16, 24, 34, 0.96) 0%, rgba(28, 16, 24, 0.96) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        0 0 0 4px rgba(8, 9, 13, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), transparent 50%, rgba(244, 63, 94, 0.12));
+      pointer-events: none;
+    }
+
+    .day-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .day-badge-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #042f2e;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .day-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald-bright);
+    }
+
+    .day-main-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .day-count-pill {
+      background: rgba(158, 27, 36, 0.85);
+      color: #ffe4e6;
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Timeline Node Wrapper (Alternating Left / Right on Desktop) */
+    .timeline-row {
+      position: relative;
+      width: 50%;
+      padding-bottom: 2.25rem;
+    }
+
+    .timeline-row.left {
+      left: 0;
+      padding-right: 2.6rem;
+    }
+
+    .timeline-row.right {
+      left: 50%;
+      padding-left: 2.6rem;
+    }
+
+    /* Central Spine Node & Horizontal Connector */
+    .timeline-node {
+      position: absolute;
+      top: 1.65rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--emerald-bright);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: 0 0 0 5px var(--bg), 0 0 16px rgba(52, 211, 153, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timeline-row.left .timeline-node {
+      right: -17px;
+    }
+
+    .timeline-row.right .timeline-node {
+      left: -17px;
+    }
+
+    .timeline-row:hover .timeline-node {
+      transform: scale(1.15);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 5px var(--bg), 0 0 20px rgba(244, 63, 94, 0.7);
+    }
+
+    .timeline-connector {
+      position: absolute;
+      top: 2.68rem;
+      width: 2.6rem;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.6), rgba(244, 63, 94, 0.6));
+      z-index: 2;
+    }
+
+    .timeline-row.left .timeline-connector {
+      right: 0;
+    }
+
+    .timeline-row.right .timeline-connector {
+      left: 0;
+    }
+
+    /* Event Glass Card */
+    .event-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .event-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .event-card.featured {
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(18, 22, 31, 0.92));
+      box-shadow: 0 16px 40px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Speaker Spotlight Header */
+    .speaker-spotlight {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .speaker-frame {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--crimson-bright), var(--emerald-bright));
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .speaker-frame-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .speaker-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .speaker-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.3rem;
+    }
+
+    .speaker-initials {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .speaker-slot-tag {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .speaker-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.22rem 0.62rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-time {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .tag-type {
+      background: rgba(158, 27, 36, 0.26);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .tag-taller {
+      background: rgba(34, 211, 238, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+
+    .tag-expo {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .tag-partial {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .speaker-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      margin-bottom: 0.15rem;
+    }
+
+    .event-place {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-path-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: #93c5fd;
+      background: rgba(30, 58, 138, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .event-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.38;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Reflection Pillars (Full-Width Clean Stack without Evidence Box) */
+    .reflections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .reflection-pillar {
+      background: rgba(8, 10, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid transparent;
+      border-radius: 11px;
+      padding: 0.72rem 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .reflection-pillar:hover {
+      background: rgba(12, 15, 23, 0.9);
+    }
+
+    .pillar-conclusiones { border-left-color: var(--crimson-bright); }
+    .pillar-interes { border-left-color: var(--cyan); }
+    .pillar-meta { border-left-color: var(--emerald-bright); }
+
+    .reflection-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.22rem;
+      display: block;
+    }
+
+    .label-conclusiones { color: #fda4af; }
+    .label-interes { color: #67e8f9; }
+    .label-meta { color: var(--emerald-bright); }
+
+    .reflection-text {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      outline: none;
+      line-height: 1.58;
+    }
+
+    .reflection-text[contenteditable="true"]:focus {
+      background: rgba(24, 29, 41, 0.98);
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* Responsive Collapse to Left-Spine Single Column */
+    @media (max-width: 940px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .timeline::before {
+        left: 20px;
+        transform: none;
+      }
+      .timeline-row {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 3.35rem !important;
+        padding-right: 0 !important;
+      }
+      .timeline-node {
+        left: 3px !important;
+        right: auto !important;
+      }
+      .timeline-connector {
+        left: 37px !important;
+        right: auto !important;
+        width: 1.35rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .speaker-spotlight {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .speaker-frame {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .scroll-progress, .controls-bar, .photo-path-pill {
+        display: none !important;
+      }
+      header {
+        background: #f8fafc;
+        border-bottom: 3px solid #9e1b24;
+        padding: 1.5rem 0;
+      }
+      h1 {
+        -webkit-text-fill-color: #9e1b24;
+      }
+      .stat-num {
+        -webkit-text-fill-color: #0f172a;
+      }
+      .timeline::before {
+        left: 16px;
+        transform: none;
+        background: #9e1b24;
+        box-shadow: none;
+      }
+      .timeline-row {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 2.75rem !important;
+        padding-right: 0 !important;
+        break-inside: avoid;
+      }
+      .timeline-node {
+        left: 0 !important;
+        right: auto !important;
+        background: #ffffff;
+        color: #0f172a;
+        box-shadow: none;
+      }
+      .timeline-connector {
+        display: none;
+      }
+      .day-banner {
+        background: #f1f5f9;
+        border: 2px solid #10b981;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .day-main-title, .event-title, .reflection-text, .commitment-card p {
+        color: #0f172a;
+      }
+      .event-card, .commitment-card, .reflection-pillar, .stat-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-top"><span class="pulse-dot"></span> UTXJ • 2° Congreso Internacional NEXT 2026 • ID: F9BE3803</div>
+          <h1>Mi Ruta NEXT 2026 — Bitácora Cronológica</h1>
+          <div class="student-meta">
+            <span><strong>Titular:</strong> Mauricio Rosales Gabriel</span>
+            <span><strong>Matrícula:</strong> 220859</span>
+            <span><strong>Carrera:</strong> Ingeniería en Desarrollo y Gestión de Software</span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-num">23</span>
+            <span class="stat-label">Actividades</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Jornadas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Expo Proyecto</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Ruta Activa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="commitment-card">
+      <h2>🎯 Mi Compromiso en el Congreso NEXT 2026</h2>
+      <p id="commitment-text" contenteditable="true">
+        Como estudiante de Ingeniería en Desarrollo y Gestión de Software en la UTXJ, me comprometo a aprovechar cada conferencia, taller y espacio de exposición del Congreso NEXT 2026 para conectar la teoría académica con las exigencias reales de la industria tecnológica. Mi propósito es absorber las mejores prácticas en Inteligencia Artificial, arquitectura de software, ciberseguridad y análisis de datos para aplicarlas directamente en mis proyectos actuales y fortalecer mi perfil como futuro desarrollador de software.
+      </p>
+    </section>
+
+    <div class="controls-bar">
+      <div class="filter-group" id="day-filters">
+        <button class="filter-btn active" data-day="all">Todos (23)</button>
+        <button class="filter-btn" data-day="Lunes 23">Lun 23 (7)</button>
+        <button class="filter-btn" data-day="Martes 24">Mar 24 (2)</button>
+        <button class="filter-btn" data-day="Miércoles 25">Mié 25 (6)</button>
+        <button class="filter-btn" data-day="Viernes 27">Vie 27 (8)</button>
+      </div>
+
+      <div class="search-actions">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar ponente o tema..." />
+        <button class="action-btn secondary" onclick="toggleEditMode()" id="edit-toggle-btn">✏️ Editar textos</button>
+        <button class="action-btn" onclick="window.print()">🖨️ Exportar PDF</button>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline-container"></div>
+    <div class="empty-state" id="empty-state">No se encontraron actividades con ese filtro o búsqueda.</div>
+  </main>
+
+  <script>
+    const eventsData = [
+      // LUNES 23 DE NOVIEMBRE
+      {
+        id: 1,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "09:00 hrs",
+        type: "Conferencia Magistral",
+        title: "De las Palabras a la Inteligencia Artificial: PLN en Español",
+        speaker: "Dr. Victor Giovanni Morales Trujillo",
+        initials: "VM",
+        speakerPhoto: "img/ponentes/01_victor_morales.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "El Procesamiento de Lenguaje Natural en español presenta retos morfológicos y dialectales muy distintos al inglés, lo que exige modelos bien entrenados y datasets limpios para lograr una comprensión semántica precisa.",
+        interes: "La tokenización adaptada al español, el manejo de ambigüedades contextuales y las arquitecturas modernas de embeddings aplicadas a asistentes conversacionales.",
+        meta: "Experimentar con librerías de PLN en Python (como spaCy o Transformers) para integrar búsqueda semántica o procesamiento de texto inteligente en alguno de mis próximos desarrollos de backend."
+      },
+      {
+        id: 2,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "10:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
+        speaker: "Dra. Yenny Villuendas-Rey",
+        initials: "YV",
+        speakerPhoto: "img/ponentes/02_yenny_villuendas.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "Un algoritmo nunca es completamente neutral; si los datos históricos con los que se entrena contienen sesgos, el software replicará y amplificará esas desigualdades a escala.",
+        interes: "Las auditorías de equidad en modelos predictivos, la explicabilidad de la IA (XAI) y la responsabilidad ética del ingeniero de software al diseñar sistemas automatizados.",
+        meta: "Aplicar validaciones de calidad y balanceo de datos en mis prácticas de ciencia de datos y Machine Learning para asegurar que las métricas no favorezcan resultados sesgados."
+      },
+      {
+        id: 3,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "11:00 hrs",
+        type: "Conferencia Magistral",
+        title: "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
+        speaker: "Mtra. Erika Vilches González",
+        initials: "EV",
+        speakerPhoto: "img/ponentes/03_erika_vilches.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "La Inteligencia Artificial no reemplaza al desarrollador que entiende la arquitectura y la lógica de negocio, pero sí desplaza a quien se niega a integrar LLMs y agentes autónomos en su flujo de trabajo diario.",
+        interes: "La orquestación de agentes de IA, el diseño de flujos asistidos y la capacidad de evaluar críticamente el código o las respuestas generadas por modelos de lenguaje.",
+        meta: "Estandarizar el uso de herramientas de asistencia de código y agentes en mi entorno de desarrollo para acelerar pruebas unitarias y refactorización sin perder el control técnico del código."
+      },
+      {
+        id: 4,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "13:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Hackeando Mentes: La ingeniería Social y su impacto en México",
+        speaker: "MGTI Ricardo Luis Ignacio Sánchez",
+        initials: "RS",
+        speakerPhoto: "img/ponentes/04_ricardo_sanchez.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "El eslabón más vulnerable en cualquier infraestructura tecnológica sigue siendo el factor humano; la ingeniería social explota la urgencia y la confianza antes que las fallas técnicas del sistema.",
+        interes: "Los vectores de ataque más frecuentes en México (phishing dirigido, suplantación de identidad) y cómo diseñar interfaces que alerten al usuario ante acciones de riesgo.",
+        meta: "Reforzar las medidas de autenticación (2FA, gestión segura de tokens JWT y validación estricta de permisos) en las APIs y aplicaciones web que construyo."
+      },
+      {
+        id: 5,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "15:00 hrs",
+        type: "Conferencia Magistral",
+        title: "IA en entornos de desarrollo reales",
+        speaker: "I.S.C. Irving Jahir Ramírez Flores",
+        initials: "IR",
+        speakerPhoto: "img/ponentes/05_irving_ramirez.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "Llevar modelos de IA a producción requiere mucho más que un notebook funcional; implica resolver latencia, costos de inferencia, versionado y mantenimiento continuo dentro de pipelines reales.",
+        interes: "La integración de APIs de IA en arquitecturas cliente-servidor, el manejo de tiempos de respuesta asíncronos y las estrategias de despliegue en producción.",
+        meta: "Implementar un flujo de integración continua y manejo de caché eficiente al consumir servicios externos o modelos de IA desde mis backends en FastAPI."
+      },
+      {
+        id: 6,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "16:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",
+        speaker: "Mtro. Alexander Agudelo Cardenas",
+        initials: "AA",
+        speakerPhoto: "img/ponentes/06_alexander_agudelo.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "Combinar comandos en lenguaje natural con aprendizaje por demostración permite que los sistemas autónomos interpreten instrucciones humanas ambiguas y las traduzcan en acciones físicas seguras en entornos dinámicos.",
+        interes: "La fusión de sensores y modalidades (visión, lenguaje y control de movimiento) y cómo las máquinas de estados y la IA colaboran en la navegación espacial.",
+        meta: "Profundizar en el diseño de arquitecturas modulares basadas en eventos y estados, aplicando esa lógica tanto en sistemas distribuidos como en el comportamiento de agentes en videojuegos."
+      },
+      {
+        id: 7,
+        day: "Lunes 23",
+        dayNum: "D1",
+        dayKicker: "Día 1 • Modalidad en Línea",
+        dayFull: "Lunes 23 de Noviembre 2026 — Jornada Virtual",
+        time: "17:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Análisis de datos para la toma de decisiones estratégicas",
+        speaker: "Dra. Lesly Katherin Herrera Riveros",
+        initials: "LH",
+        speakerPhoto: "img/ponentes/07_lesly_herrera.jpg",
+        place: "Conferencia Virtual",
+        partial: false,
+        featured: false,
+        conclusiones: "Recopilar grandes volúmenes de información no genera valor por sí solo si no existe un proceso estructurado de limpieza, visualización e interpretación orientado a resolver problemas concretos.",
+        interes: "La selección de indicadores clave (KPIs), el storytelling con datos y la transformación de consultas complejas en tableros claros para la toma de decisiones.",
+        meta: "Fortalecer mis habilidades de análisis exploratorio y visualización en Python (Pandas, Seaborn, Matplotlib) para respaldar con métricas reales el rendimiento de mis proyectos de software."
+      },
+
+      // MARTES 24 DE NOVIEMBRE
+      {
+        id: 8,
+        day: "Martes 24",
+        dayNum: "D2",
+        dayKicker: "Día 2 • Sede Universitaria",
+        dayFull: "Martes 24 de Noviembre 2026 — Campus UTXJ",
+        time: "09:30 hrs",
+        type: "Conferencia Magistral",
+        title: "Qué nadie robe tu sonrisa",
+        speaker: "Francisco Xavier Callejas Ramírez",
+        initials: "FC",
+        speakerPhoto: "img/ponentes/08_francisco_callejas.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: false,
+        featured: false,
+        conclusiones: "El desarrollo profesional en tecnología exige alta concentración y resiliencia, por lo que mantener una actitud positiva y cuidar la salud emocional es indispensable para evitar el desgaste (burnout).",
+        interes: "La gestión del estrés ante plazos exigentes y la importancia de conservar la motivación intrínseca frente a los obstáculos académicos y laborales.",
+        meta: "Mantener un equilibrio saludable entre mis entregas universitarias, mis proyectos de desarrollo y mis espacios de descanso para sostener un rendimiento constante."
+      },
+      {
+        id: 9,
+        day: "Martes 24",
+        dayNum: "D2",
+        dayKicker: "Día 2 • Sede Universitaria",
+        dayFull: "Martes 24 de Noviembre 2026 — Campus UTXJ",
+        time: "13:00 hrs",
+        type: "Taller",
+        title: "Error 500: tic, tac, $$",
+        speaker: "Ing. Noé Aguilar Farias",
+        initials: "NA",
+        speakerPhoto: "img/ponentes/09_noe_aguilar.jpg",
+        place: "Laboratorio de Cómputo 3",
+        partial: false,
+        featured: false,
+        conclusiones: "En un entorno productivo, cada minuto de caída del servidor o cada excepción no controlada se traduce directamente en pérdida de confianza del usuario e impacto económico para el negocio.",
+        interes: "El diagnóstico rápido de fallos en servidor, el monitoreo de logs estructurados, el manejo adecuado de excepciones HTTP y las estrategias de tolerancia a fallos.",
+        meta: "Implementar middlewares de registro de errores (logging) detallados y pruebas automatizadas en mis APIs para detectar y corregir fallos antes de llegar a producción."
+      },
+
+      // MIÉRCOLES 25 DE NOVIEMBRE
+      {
+        id: 10,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "09:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",
+        speaker: "Dr. Juan Carlos González Islas",
+        initials: "JG",
+        speakerPhoto: "img/ponentes/10_juan_gonzalez.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "La unión entre visión por computadora, IA y entornos virtuales permite simular y evaluar biomecánicamente el movimiento humano sin necesidad de equipos invasivos costosos.",
+        interes: "La captura de movimiento, el procesamiento de coordenadas espaciales en 3D y el uso de motores gráficos como herramientas de simulación científica.",
+        meta: "Explorar el manejo de físicas, colisiones y animaciones basadas en parámetros dinámicos dentro de Unity para lograr movimientos más naturales y precisos."
+      },
+      {
+        id: 11,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "09:50 hrs",
+        type: "Conferencia Magistral",
+        title: "Estado Actual de la Inteligencia Artificial",
+        speaker: "Dr. Felix Agustín Castro Espinoza",
+        initials: "FC",
+        speakerPhoto: "img/ponentes/11_felix_castro.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "La IA ha evolucionado de sistemas expertos rígidos hacia modelos generativos y multimodales de propósito general, demandando cada vez mayor capacidad de cómputo y optimización algorítmica.",
+        interes: "El panorama actual de la investigación en IA, las limitaciones reales de los modelos fundacionales y las áreas de oportunidad para desarrolladores de software.",
+        meta: "Mantenerme actualizado en documentación técnica y arquitectura de sistemas para distinguir entre tendencias pasajeras y tecnologías con verdadero impacto en la ingeniería de software."
+      },
+      {
+        id: 12,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "10:40 hrs",
+        type: "Conferencia Magistral",
+        title: "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
+        speaker: "Ing. Sergio Cruz Molina",
+        initials: "SC",
+        speakerPhoto: "img/ponentes/12_sergio_cruz.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "Así como la IA potencia las herramientas de defensa y detección de anomalías, también automatiza la búsqueda de vulnerabilidades, obligando a integrar la seguridad desde la fase de diseño del software.",
+        interes: "El enfoque DevSecOps, la protección de endpoints, el cifrado de datos sensibles en tránsito y reposo, y la defensa automatizada frente a amenazas modernas.",
+        meta: "Auditar mis repositorios y configuraciones de base de datos (MySQL y MongoDB) asegurando que las credenciales, variables de entorno y roles de acceso sigan el principio de mínimo privilegio."
+      },
+      {
+        id: 13,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "12:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Machine Learning: aplicaciones en la salud",
+        speaker: "Dra. Abril Valeria Uriarte Arcia",
+        initials: "AU",
+        speakerPhoto: "img/ponentes/13_abril_uriarte.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "Los algoritmos de aprendizaje automático permiten detectar patrones sutiles en historiales clínicos e imágenes médicas, convirtiéndose en una herramienta clave de apoyo preventivo.",
+        interes: "La clasificación supervisada, la validación cruzada en datasets médicos y la importancia de minimizar falsos negativos en aplicaciones críticas.",
+        meta: "Aplicar técnicas rigurosas de evaluación de modelos (matrices de confusión, precisión y recall) en mis proyectos de análisis predictivo."
+      },
+      {
+        id: 14,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "12:50 hrs",
+        type: "Conferencia Magistral",
+        title: "La transición hacia el diagnóstico Médico Aumentado por IA",
+        speaker: "Dr. Antonio Alarcón Paredes",
+        initials: "AA",
+        speakerPhoto: "img/ponentes/14_antonio_alarcon.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "El futuro de la tecnología médica no busca sustituir el criterio del especialista, sino ofrecer sistemas de diagnóstico aumentado que procesen datos complejos en segundos para respaldar decisiones clínicas.",
+        interes: "El diseño de sistemas de apoyo a la decisión (CDSS), la interoperabilidad de datos clínicos y la usabilidad de las interfaces para profesionales de la salud.",
+        meta: "Diseñar interfaces de usuario limpias, intuitivas y libres de fricción cuando desarrolle sistemas de gestión y consulta de información crítica."
+      },
+      {
+        id: 15,
+        day: "Miércoles 25",
+        dayNum: "D3",
+        dayKicker: "Día 3 • Sede Externa",
+        dayFull: "Miércoles 25 de Noviembre 2026 — Centro Cultural Xicotepec",
+        time: "13:40 hrs",
+        type: "Conferencia Magistral",
+        title: "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva",
+        speaker: "Dr. Elías Jesús Ventura Molina",
+        initials: "EV",
+        speakerPhoto: "img/ponentes/15_elias_ventura.jpg",
+        place: "Centro Cultural Xicotepec",
+        partial: false,
+        featured: false,
+        conclusiones: "El análisis automatizado de señales biomédicas y series temporales mediante IA permite diagnosticar trastornos del sueño de forma más accesible y menos invasiva que los estudios tradicionales.",
+        interes: "El procesamiento de señales fisiológicas, la detección de anomalías en series de tiempo y la integración de dispositivos wearables con plataformas de monitoreo.",
+        meta: "Investigar el manejo eficiente de datos en tiempo real y telemetría proveniente de sensores o dispositivos móviles para mejorar la arquitectura de aplicaciones de monitoreo."
+      },
+
+      // VIERNES 27 DE NOVIEMBRE
+      {
+        id: 16,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "07:30 – 13:00 hrs",
+        type: "Demostración de Proyectos",
+        title: "Exposición de Proyectos Integradores: Cowsmo: Space Rescue",
+        speaker: "Expositor: Mauricio Rosales Gabriel (Equipo con Brisa Nallely y Carlos Daniel)",
+        initials: "MR",
+        speakerPhoto: "img/ponentes/16_cowsmo_equipo.jpg",
+        place: "Campus UTXJ",
+        partial: false,
+        featured: true,
+        conclusiones: "Exponer nuestro videojuego 2.5D en Unity (Cowsmo: Space Rescue) frente a docentes, evaluadores y compañeros confirmó que una arquitectura bien estructurada (separando la lógica de físicas y estados en C# del backend de progreso en FastAPI y bases de datos) permite demostrar un prototipo sólido incluso bajo pruebas continuas en vivo.",
+        interes: "La retroalimentación directa de los usuarios sobre la jugabilidad y las mecánicas de succión/restauración ambiental, así como el intercambio técnico con otros equipos de Ingeniería en Desarrollo y Gestión de Software.",
+        meta: "Documentar todas las observaciones recopiladas durante la demostración para pulir las mecánicas, optimizar el rendimiento en Unity y dejar el proyecto listo para su evaluación final de cuatrimestre."
+      },
+      {
+        id: 17,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "09:00 hrs",
+        type: "Conferencia Magistral",
+        title: "EL FRENÓN",
+        speaker: "Duilio Jared Carrillo González",
+        initials: "DC",
+        speakerPhoto: "img/ponentes/17_duilio_carrillo.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: true,
+        featured: false,
+        conclusiones: "Aunque mi asistencia fue breve debido a la atención de nuestro stand en la demostración de proyectos, alcancé a rescatar la importancia de hacer pausas estratégicas para evaluar el rumbo y mantener la disciplina cuando se acumulan entregas técnicas exigentes.",
+        interes: "La mentalidad de alto rendimiento aplicada a metas de largo plazo y la capacidad de reenfocar esfuerzos bajo presión.",
+        meta: "Aplicar revisiones periódicas de avance en mis proyectos de software para detectar cuellos de botella a tiempo sin perder el ritmo de trabajo."
+      },
+      {
+        id: 18,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "10:30 hrs",
+        type: "Conferencia Magistral",
+        title: "IA- ¿tú sabes ?",
+        speaker: "L.S.C.A. Raúl Eduardo Gonzalez Argote",
+        initials: "RG",
+        speakerPhoto: "img/ponentes/18_raul_gonzalez.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: true,
+        featured: false,
+        conclusiones: "En el lapso que pude escuchar de la ponencia, quedó claro que entender los fundamentos reales de la Inteligencia Artificial —más allá de la moda comercial— es esencial para decidir con criterio técnico cuándo implementar un modelo de IA y cuándo basta una solución algorítmica tradicional.",
+        interes: "El criterio de ingeniería para evaluar la viabilidad técnica y computacional de integrar IA en sistemas reales.",
+        meta: "Evitar la sobreingeniería en mis desarrollos, eligiendo siempre la arquitectura más eficiente y adecuada para el problema a resolver."
+      },
+      {
+        id: 19,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "11:10 hrs",
+        type: "Conferencia Magistral",
+        title: "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
+        speaker: "Ing. Fernando Alberto Aguilar Cano",
+        initials: "FA",
+        speakerPhoto: "img/ponentes/19_fernando_aguilar.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: true,
+        featured: false,
+        conclusiones: "Durante los momentos en que pude seguir la charla entre rondas de evaluación de nuestro proyecto, coincidí en que los copilotos de IA potencian el aprendizaje de la programación siempre que se utilicen para analizar algoritmos y depurar errores, y no para copiar código sin comprenderlo.",
+        interes: "El uso responsable de asistentes de código para acelerar la resolución de problemas y reforzar las bases lógicas.",
+        meta: "Mantener el hábito de auditar, comprender y probar cada bloque de código en mis repositorios, usando los copilotos únicamente como apoyo de productividad."
+      },
+      {
+        id: 20,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "12:45 hrs",
+        type: "Conferencia Magistral",
+        title: "¿De qué escuela vienes?",
+        speaker: "I.T.I.C. Rodolfo J. Cuevas Cabrera",
+        initials: "RC",
+        speakerPhoto: "img/ponentes/20_rodolfo_cuevas.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: true,
+        featured: false,
+        conclusiones: "Al cierre de nuestra jornada en la exposición de proyectos me integré a esta charla, reafirmando que en la industria tecnológica el respaldo de nuestra formación se demuestra con la calidad de los sistemas que somos capaces de construir y defender en la práctica.",
+        interes: "La competitividad del talento de universidades tecnológicas y el peso de contar con un portafolio técnico tangible.",
+        meta: "Consolidar mis proyectos integradores y personales en GitHub con documentación clara y despliegues funcionales que respalden mi perfil profesional."
+      },
+      {
+        id: 21,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "13:30 hrs",
+        type: "Conferencia Magistral",
+        title: "Del Código al Dato: Construyendo la Tecnología del Futuro",
+        speaker: "Ing. Uriel Arturo Leal Romero",
+        initials: "UL",
+        speakerPhoto: "img/ponentes/21_uriel_leal.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: false,
+        featured: false,
+        conclusiones: "El desarrollo moderno ha evolucionado de centrarse únicamente en la lógica del código hacia arquitecturas orientadas a datos, donde el flujo, la persistencia y la calidad de la información son el núcleo del sistema.",
+        interes: "El modelado de bases de datos relacionales y NoSQL, la integridad referencial y la construcción de pipelines de datos escalables.",
+        meta: "Seguir perfeccionando el diseño de esquemas híbridos (MySQL y MongoDB) y consultas optimizadas para garantizar el rendimiento de mis aplicaciones conforme crece el volumen de datos."
+      },
+      {
+        id: 22,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "14:15 hrs",
+        type: "Conferencia Magistral",
+        title: "Más Allá del Producto: Personas, Procesos e Innovación",
+        speaker: "I.T.I.C. Edith Calva Pacheco",
+        initials: "EC",
+        speakerPhoto: "img/ponentes/22_edith_calva.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: false,
+        featured: false,
+        conclusiones: "Un software técnicamente impecable puede fracasar si fallan la comunicación del equipo, la gestión de procesos o la comprensión de las verdaderas necesidades del usuario final.",
+        interes: "La colaboración efectiva en equipos multidisciplinarios, las metodologías ágiles y la mejora continua de procesos de desarrollo.",
+        meta: "Mejorar la coordinación, documentación y control de versiones en mis proyectos colaborativos para entregar productos funcionales y bien estructurados en tiempo y forma."
+      },
+      {
+        id: 23,
+        day: "Viernes 27",
+        dayNum: "D4",
+        dayKicker: "Día 4 • Demostración de Proyectos y Clausura",
+        dayFull: "Viernes 27 de Noviembre 2026 — Exposición y Clausura UTXJ",
+        time: "15:00 hrs",
+        type: "Conferencia Magistral",
+        title: "Ecosistemas Digitales",
+        speaker: "M.B.A. Perla Salcedo Sánchez",
+        initials: "PS",
+        speakerPhoto: "img/ponentes/23_perla_salcedo.jpg",
+        place: "Cancha techada de la UTXJ",
+        partial: false,
+        featured: false,
+        conclusiones: "Las soluciones tecnológicas actuales no operan de forma aislada; el verdadero valor surge cuando aplicaciones web, móviles, servicios en la nube y APIs se interconectan en un ecosistema digital cohesivo.",
+        interes: "La interoperabilidad entre plataformas, la integración mediante APIs RESTful y la visión estratégica de cómo escalan los productos digitales en el mercado.",
+        meta: "Diseñar mis aplicaciones bajo arquitecturas desacopladas y escalables que permitan conectar fácilmente clientes web, móviles y servicios de terceros en un mismo ecosistema."
+      }
+    ];
+
+    let currentDayFilter = "all";
+    let isEditable = false;
+
+    const container = document.getElementById("timeline-container");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search-input");
+
+    function getSavedTexts() {
+      try {
+        return JSON.parse(localStorage.getItem("next2026_mau_texts_v6")) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTexts(texts) {
+      try {
+        localStorage.setItem("next2026_mau_texts_v6", JSON.stringify(texts));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+    }
+
+    function renderTimeline() {
+      const query = searchInput.value.toLowerCase().trim();
+      const saved = getSavedTexts();
+      container.innerHTML = "";
+
+      const filtered = eventsData.filter(ev => {
+        const matchesDay = currentDayFilter === "all" || ev.day === currentDayFilter;
+        const textPool = `${ev.title} ${ev.speaker} ${ev.place} ${ev.conclusiones} ${ev.interes} ${ev.meta}`.toLowerCase();
+        const matchesQuery = !query || textPool.includes(query);
+        return matchesDay && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      const dayCounts = {};
+      filtered.forEach(ev => {
+        dayCounts[ev.dayFull] = (dayCounts[ev.dayFull] || 0) + 1;
+      });
+
+      let lastDay = "";
+      let sideCounter = 0;
+
+      filtered.forEach(ev => {
+        if (ev.dayFull !== lastDay) {
+          lastDay = ev.dayFull;
+          sideCounter = 0;
+          const count = dayCounts[ev.dayFull];
+          const divider = document.createElement("div");
+          divider.className = "day-divider";
+          divider.innerHTML = `
+            <div class="day-banner">
+              <div class="day-banner-left">
+                <div class="day-badge-num">${ev.dayNum}</div>
+                <div class="day-title-group">
+                  <span class="day-kicker">${ev.dayKicker}</span>
+                  <h2 class="day-main-title">${ev.dayFull}</h2>
+                </div>
+              </div>
+              <span class="day-count-pill">${count} ${count === 1 ? 'actividad' : 'actividades'}</span>
+            </div>
+          `;
+          container.appendChild(divider);
+        }
+
+        const sideClass = sideCounter % 2 === 0 ? "left" : "right";
+        sideCounter++;
+
+        const cText = saved[`${ev.id}_c`] || ev.conclusiones;
+        const iText = saved[`${ev.id}_i`] || ev.interes;
+        const mText = saved[`${ev.id}_m`] || ev.meta;
+
+        let typeClass = "tag-type";
+        if (ev.type === "Taller") typeClass = "tag-taller";
+        if (ev.type === "Demostración de Proyectos") typeClass = "tag-expo";
+
+        const row = document.createElement("div");
+        row.className = `timeline-row ${sideClass}`;
+        row.innerHTML = `
+          <div class="timeline-node" title="Actividad #${ev.id}">${String(ev.id).padStart(2, '0')}</div>
+          <div class="timeline-connector"></div>
+
+          <article class="event-card ${ev.featured ? "featured" : ""}">
+            <div class="speaker-spotlight">
+              <div class="speaker-frame" title="Ruta de imagen: ${ev.speakerPhoto}">
+                <div class="speaker-frame-inner">
+                  <img src="${ev.speakerPhoto}" alt="${ev.speaker}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="speaker-fallback">
+                    <span class="speaker-initials">${ev.initials}</span>
+                    <span class="speaker-slot-tag">Ponente</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="speaker-details">
+                <div class="event-tags">
+                  <span class="tag tag-time">⏰ ${ev.time}</span>
+                  <span class="tag ${typeClass}">${ev.type}</span>
+                  ${ev.partial ? '<span class="tag tag-partial">⏱️ Parcial (Stand)</span>' : ''}
+                </div>
+                <div class="speaker-name">${ev.speaker}</div>
+                <div class="event-place">📍 ${ev.place}</div>
+                <div class="photo-path-pill" title="Guarda la foto del ponente en esta ruta">🖼️ ${ev.speakerPhoto}</div>
+              </div>
+            </div>
+
+            <h3 class="event-title">${ev.title}</h3>
+
+            <div class="reflections-stack">
+              <div class="reflection-pillar pillar-conclusiones">
+                <span class="reflection-label label-conclusiones">💡 Mis conclusiones</span>
+                <div class="reflection-text" contenteditable="${isEditable}" data-key="${ev.id}_c">${cText}</div>
+              </div>
+              <div class="reflection-pillar pillar-interes">
+                <span class="reflection-label label-interes">🔍 Mis puntos de interés</span>
+                <div class="reflection-text" contenteditable="${isEditable}" data-key="${ev.id}_i">${iText}</div>
+              </div>
+              <div class="reflection-pillar pillar-meta">
+                <span class="reflection-label label-meta">🚀 Mi meta personal</span>
+                <div class="reflection-text" contenteditable="${isEditable}" data-key="${ev.id}_m">${mText}</div>
+              </div>
+            </div>
+          </article>
+        `;
+        container.appendChild(row);
+      });
+
+      document.querySelectorAll(".reflection-text").forEach(el => {
+        el.addEventListener("blur", (e) => {
+          const texts = getSavedTexts();
+          texts[e.target.dataset.key] = e.target.innerText.trim();
+          saveTexts(texts);
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDayFilter = btn.dataset.day;
+        renderTimeline();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTimeline);
+
+    function toggleEditMode() {
+      isEditable = !isEditable;
+      const btn = document.getElementById("edit-toggle-btn");
+      btn.textContent = isEditable ? "✅ Guardando cambios" : "✏️ Editar textos";
+      renderTimeline();
+    }
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = `${progress}%`;
+    });
+
+    renderTimeline();
+  </script>
+</body>
+</html>
