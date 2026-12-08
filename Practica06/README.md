@@ -59,7 +59,7 @@ Diseñar y desarrollar una aplicación móvil en **Flutter** bajo los principios
 
 Siguiendo la estructura de **Clean Architecture**, el proyecto separa la interfaz y el estado (`Riverpod`) de los contratos de dominio y las fuentes de datos (`TMDB` e `Isar`):
 
-- 🌐 **[Ver Diagrama de Clean Architecture en Vivo (Archify)](clean_architecture.html)**
+- 🌐 **[Ver Diagrama de Clean Architecture en Vivo (Archify)](https://elmau0834x.github.io/Practicas_DMI_220859/Practica06/clean_architecture.html)**
 
 ---
 
