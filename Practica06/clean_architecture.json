@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Práctica 06: Random Play — Catálogo de Películas y Series",
+    "subtitle": "Mauricio Rosales Gabriel · Ingeniería en Desarrollo y Gestión de Software (10° Cuatrimestre) — UTXJ",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "label": "Arquitectura",
+        "focus": [
+          "presentation",
+          "domain",
+          "infrastructure",
+          "config"
+        ]
+      },
+      {
+        "id": "catalog",
+        "label": "Catálogo",
+        "focus": [
+          "presentation",
+          "domain",
+          "infrastructure",
+          "tmdb"
+        ]
+      },
+      {
+        "id": "storage",
+        "label": "Persistencia",
+        "focus": [
+          "presentation",
+          "domain",
+          "infrastructure",
+          "storage"
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 4,
+    "origin": [
+      145,
+      190
+    ],
+    "cellW": 220,
+    "cellH": 160,
+    "gapX": 48,
+    "gapY": 120
+  },
+  "components": [
+    {
+      "id": "presentation",
+      "type": "frontend",
+      "label": "Presentation",
+      "sublabel": "UI · Riverpod · navegación",
+      "tag": "CAPA 1",
+      "row": 0,
+      "col": 0,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Domain",
+      "sublabel": "Entidades · contratos",
+      "tag": "CAPA 2",
+      "row": 0,
+      "col": 1,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "type": "backend",
+      "label": "Infrastructure",
+      "sublabel": "Repositorios · datos · mappers",
+      "tag": "CAPA 3",
+      "row": 0,
+      "col": 2,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "config",
+      "type": "backend",
+      "label": "Config",
+      "sublabel": "Router · tema · i18n",
+      "tag": "CAPA 4",
+      "row": 0,
+      "col": 3,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "tmdb",
+      "type": "external",
+      "label": "TMDB REST API v3",
+      "sublabel": "Dio · /movie · /tv · fallback en-US",
+      "tag": "EXTERNO",
+      "row": 1,
+      "col": 1,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "video",
+      "type": "external",
+      "label": "YouTube Player",
+      "sublabel": "url_launcher · trailers",
+      "tag": "EXTERNO",
+      "row": 1,
+      "col": 0,
+      "size": [
+        220,
+        160
+      ]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "Persistencia local",
+      "sublabel": "Isar DB · SharedPreferences",
+      "tag": "EXTERNO",
+      "row": 1,
+      "col": 3,
+      "size": [
+        220,
+        160
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Aplicación · lib/",
+      "wraps": [
+        "presentation",
+        "domain",
+        "infrastructure",
+        "config"
+      ],
+      "pad": 44
+    },
+    {
+      "kind": "region",
+      "label": "Servicios externos",
+      "wraps": [
+        "tmdb",
+        "video",
+        "storage"
+      ],
+      "pad": 34
+    }
+  ],
+  "connections": [
+    {
+      "from": "presentation",
+      "to": "domain",
+      "label": "consume contratos",
+      "variant": "emphasis",
+      "labelDy": -85
+    },
+    {
+      "from": "domain",
+      "to": "infrastructure"
+    },
+    {
+      "from": "infrastructure",
+      "to": "tmdb",
+      "label": "Dio · HTTPS",
+      "variant": "dashed"
+    },
+    {
+      "from": "infrastructure",
+      "to": "storage",
+      "label": "Isar · preferencias",
+      "variant": "dashed"
+    },
+    {
+      "from": "presentation",
+      "to": "video",
+      "label": "reproducción · enlaces",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 26
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Presentation · lib/presentation",
+      "items": [
+        "Screens: SplashScreen, HomeScreen, MovieScreen",
+        "Views: HomeView, PopularView, FavoritesView",
+        "Widgets: MoviesSlideshow, MovieHorizontalListview, MovieMasonry, SideMenu, CustomAppbar, CustomBottomNavigation",
+        "Detalles: VideosFromMovie, ActorsByMovie, SimilarMovies; SearchMovieDelegate",
+        "Riverpod: settingsProvider (ES/EN/DE/JA/AR; Películas/Series), nowPlayingMoviesProvider, popularMoviesProvider, upcomingMoviesProvider, topRatedMoviesProvider",
+        "movieInfoProvider, actorsByMovieProvider, favoriteMoviesProvider, searchedMoviesProvider, movieCertificationProvider"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Domain · lib/domain",
+      "items": [
+        "Entidades: Movie (isTv), Actor, Video",
+        "Contratos de repositorio: MoviesRepository, ActorsRepository, LocalStorageRepository",
+        "Contratos de datos: MoviesDatasource, ActorsDatasource, LocalStorageDatasource"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Infrastructure · lib/infrastructure",
+      "items": [
+        "Repositorios: MovieRepositoryImpl, ActorRepositoryImpl, LocalStorageRepositoryImpl",
+        "MoviedbDatasource: /movie y /tv, respaldo en inglés en-US, certificaciones por país",
+        "ActorMovieDbDatasource · IsarDatasource",
+        "Mappers y DTOs: MovieMapper, ActorMapper, VideoMapper"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Config · lib/config",
+      "items": [
+        "AppRouter (go_router) · AppTheme · AppStrings (i18n LTR)",
+        "AgeRatings · Environment (flutter_dotenv)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Servicios externos",
+      "items": [
+        "TMDB REST API v3 mediante Dio",
+        "YouTube Player y url_launcher",
+        "Isar Community DB: favoritos locales",
+        "SharedPreferences: idioma y catálogo"
+      ]
+    }
+  ]
+}
