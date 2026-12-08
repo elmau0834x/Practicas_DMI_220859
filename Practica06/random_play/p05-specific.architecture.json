@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Práctica 05: Widgets App — Explorador de Material Design 3",
+    "subtitle": "Mauricio Rosales Gabriel (220859) · Desarrollo Móvil Integral (10° Cuatrimestre) · Docente: M.T.I. Marco Antonio Ramírez Hernández · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "mainapp",
+      "type": "frontend",
+      "label": "MainApp",
+      "sublabel": "ConsumerWidget · MaterialApp.router",
+      "tag": "ref.watch(themeNotifierProvider)",
+      "pos": [
+        470,
+        75
+      ],
+      "size": [
+        245,
+        80
+      ]
+    },
+    {
+      "id": "theme_screen",
+      "type": "frontend",
+      "label": "ThemeChangerScreen",
+      "sublabel": "_ThemeChangerView · selecciona color",
+      "tag": "changeColorIndex(index) · toggleDarkmode()",
+      "pos": [
+        70,
+        230
+      ],
+      "size": [
+        270,
+        90
+      ]
+    },
+    {
+      "id": "theme_provider",
+      "type": "backend",
+      "label": "themeNotifierProvider",
+      "sublabel": "StateNotifierProvider<ThemeNotifier, AppTheme>",
+      "tag": "flutter_riverpod/legacy.dart",
+      "pos": [
+        445,
+        230
+      ],
+      "size": [
+        300,
+        90
+      ]
+    },
+    {
+      "id": "app_theme",
+      "type": "backend",
+      "label": "ThemeNotifier → AppTheme",
+      "sublabel": "estado inmutable · copyWith()",
+      "tag": "selectedColor · isDarkmode · getTheme()",
+      "pos": [
+        850,
+        230
+      ],
+      "size": [
+        290,
+        90
+      ]
+    },
+    {
+      "id": "derived",
+      "type": "backend",
+      "label": "Proveedores auxiliares",
+      "sublabel": "colorList · isDarkmode · selectedColor",
+      "tag": "Provider + StateProvider",
+      "pos": [
+        70,
+        405
+      ],
+      "size": [
+        300,
+        82
+      ]
+    },
+    {
+      "id": "counter_screen",
+      "type": "frontend",
+      "label": "CounterScreen",
+      "sublabel": "ConsumerWidget · ref.watch(counterProvider)",
+      "tag": "ref.read(...notifier).state++",
+      "pos": [
+        70,
+        570
+      ],
+      "size": [
+        275,
+        85
+      ]
+    },
+    {
+      "id": "counter_provider",
+      "type": "backend",
+      "label": "counterProvider",
+      "sublabel": "StateProvider<int> · valor inicial 5",
+      "tag": "flutter_riverpod/legacy.dart",
+      "pos": [
+        445,
+        570
+      ],
+      "size": [
+        275,
+        82
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "appRouter · GoRouter",
+      "sublabel": "11 GoRoute · initialLocation '/'",
+      "tag": "context.push(item.link)",
+      "pos": [
+        850,
+        405
+      ],
+      "size": [
+        290,
+        90
+      ]
+    },
+    {
+      "id": "menu",
+      "type": "frontend",
+      "label": "HomeScreen + SideMenu",
+      "sublabel": "appMenuItems · MenuItem(title, subTitle, link, icon)",
+      "tag": "NavigationDrawer",
+      "pos": [
+        850,
+        570
+      ],
+      "size": [
+        300,
+        90
+      ]
+    },
+    {
+      "id": "progress",
+      "type": "frontend",
+      "label": "ProgressScreen",
+      "sublabel": "Stream.periodic → StreamBuilder",
+      "tag": "indicadores circular + lineal",
+      "pos": [
+        70,
+        750
+      ],
+      "size": [
+        275,
+        82
+      ]
+    },
+    {
+      "id": "infinite",
+      "type": "frontend",
+      "label": "InfiniteScrollScreen",
+      "sublabel": "ScrollController · RefreshIndicator",
+      "tag": "FadeInImage · picsum.photos",
+      "pos": [
+        445,
+        750
+      ],
+      "size": [
+        275,
+        82
+      ]
+    },
+    {
+      "id": "demos",
+      "type": "frontend",
+      "label": "Otras pantallas demostrativas",
+      "sublabel": "Tutorial: PageView/PageController · SlideInfo · FadeInRight",
+      "tag": "AnimatedContainer · Random · UiControls + Transportation",
+      "pos": [
+        850,
+        750
+      ],
+      "size": [
+        330,
+        100
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "theme_screen",
+      "to": "theme_provider",
+      "label": "invoca acciones del notifier",
+      "labelAt": [
+        392,
+        340
+      ]
+    },
+    {
+      "from": "theme_provider",
+      "to": "app_theme",
+      "label": "mutación inmutable · copyWith()",
+      "labelAt": [
+        798,
+        340
+      ]
+    },
+    {
+      "from": "app_theme",
+      "to": "mainapp",
+      "label": "notifica nuevo estado · reconstrucción",
+      "labelAt": [
+        798,
+        205
+      ]
+    },
+    {
+      "from": "counter_screen",
+      "to": "counter_provider",
+      "label": "watch · read + incremento",
+      "labelAt": [
+        395,
+        675
+      ]
+    },
+    {
+      "from": "menu",
+      "to": "router",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ciclo del tema",
+      "items": [
+        "ThemeChangerScreen observa themeNotifierProvider; _ThemeChangerView usa colorListProvider.",
+        "ThemeNotifier reemplaza AppTheme con copyWith y actualiza selectedColor/isDarkmode.",
+        "MainApp vuelve a construirse y entrega el ThemeData de Material 3 a MaterialApp.router."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Rutas registradas",
+      "items": [
+        "/ · /counter-river · /buttons · /cards · /progress · /snackbars · /animated.",
+        "/ui-controls · /tutorial · /infinite · /theme-changer.",
+        "HomeScreen y SideMenu consumen appMenuItems y navegan con context.push(item.link)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Mecánicas demostrativas",
+      "items": [
+        "Progress: Stream.periodic cada 300 ms alimenta StreamBuilder; progreso circular y lineal.",
+        "Infinite scroll: carga de cinco IDs, RefreshIndicator y FadeInImage desde picsum.photos.",
+        "Tutorial: PageView/PageController, datos SlideInfo y FadeInRight de animate_do.",
+        "AnimatedContainer cambia forma con Random; UiControls usa Switch/Radio/Checkbox/ExpansionTile y enum Transportation."
+      ]
+    }
+  ]
+}

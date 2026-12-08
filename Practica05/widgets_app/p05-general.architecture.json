@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Práctica 05: Widgets App — Explorador de Material Design 3",
+    "subtitle": "Mauricio Rosales Gabriel (220859) · Desarrollo Móvil Integral (10° Cuatrimestre) · Docente: M.T.I. Marco Antonio Ramírez Hernández · Universidad Tecnológica de Xicotepec de Juárez (UTXJ)",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "entry",
+      "type": "frontend",
+      "label": "Punto de entrada",
+      "sublabel": "lib/main.dart · ProviderScope → MainApp",
+      "tag": "MaterialApp.router",
+      "pos": [
+        80,
+        270
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "config",
+      "type": "backend",
+      "label": "Configuración",
+      "sublabel": "app_router · app_theme · menu_items",
+      "tag": "GoRouter · Material 3",
+      "pos": [
+        370,
+        110
+      ],
+      "size": [
+        235,
+        92
+      ]
+    },
+    {
+      "id": "state",
+      "type": "backend",
+      "label": "Gestores de estado",
+      "sublabel": "theme_provider · counter_provider",
+      "tag": "flutter_riverpod ^3.5.0",
+      "pos": [
+        370,
+        270
+      ],
+      "size": [
+        235,
+        92
+      ]
+    },
+    {
+      "id": "widgets",
+      "type": "frontend",
+      "label": "Widgets compartidos",
+      "sublabel": "SideMenu → NavigationDrawer",
+      "tag": "menu_items",
+      "pos": [
+        370,
+        430
+      ],
+      "size": [
+        235,
+        82
+      ]
+    },
+    {
+      "id": "screens",
+      "type": "frontend",
+      "label": "Módulos de pantallas",
+      "sublabel": "11 pantallas de demostración",
+      "tag": "11 rutas",
+      "pos": [
+        700,
+        270
+      ],
+      "size": [
+        310,
+        120
+      ]
+    },
+    {
+      "id": "theme",
+      "type": "backend",
+      "label": "Tema Material 3",
+      "sublabel": "AppTheme · semillas de color · claro/oscuro",
+      "tag": "copyWith() · getTheme()",
+      "pos": [
+        700,
+        95
+      ],
+      "size": [
+        240,
+        82
+      ]
+    },
+    {
+      "id": "packages",
+      "type": "external",
+      "label": "Paquetes externos",
+      "sublabel": "go_router · animate_do",
+      "tag": "pubspec.yaml",
+      "pos": [
+        80,
+        490
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "resources",
+      "type": "cloud",
+      "label": "Recursos",
+      "sublabel": "assets/images/ · picsum.photos",
+      "tag": "local + remoto",
+      "pos": [
+        1030,
+        450
+      ],
+      "size": [
+        220,
+        82
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "entry",
+      "to": "config",
+      "label": "routerConfig + configuración visual"
+    },
+    {
+      "from": "entry",
+      "to": "state",
+      "label": "ProviderScope · inyección reactiva",
+      "labelAt": [
+        330,
+        376
+      ]
+    },
+    {
+      "from": "config",
+      "to": "screens",
+      "label": "GoRouter · rutas declarativas"
+    },
+    {
+      "from": "state",
+      "to": "screens",
+      "label": "watch/read · observación y actualización",
+      "labelAt": [
+        653,
+        420
+      ]
+    },
+    {
+      "from": "packages",
+      "to": "entry",
+      "label": "dependencias Flutter"
+    },
+    {
+      "from": "screens",
+      "to": "resources",
+      "label": "consumo local y remoto"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Capas de la aplicación",
+      "items": [
+        "Entrada: ProviderScope envuelve MainApp y MaterialApp.router.",
+        "Configuración: GoRouter, AppTheme y catálogo central de MenuItem.",
+        "Presentación: providers, SideMenu y módulos home, counter, buttons, cards, progress, snackbar, animated, ui_controls, app_tutorial, infinite_scroll y theme_changer."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dependencias y recursos",
+      "items": [
+        "flutter_riverpod ^3.5.0 · go_router ^18.0.2 · animate_do ^5.3.0.",
+        "Imágenes incluidas desde assets/images/ y fotografías de picsum.photos."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Metadatos académicos",
+      "items": [
+        "Alumno: Mauricio Rosales Gabriel (220859).",
+        "Desarrollo Móvil Integral · 10° Cuatrimestre · M.T.I. Marco Antonio Ramírez Hernández.",
+        "Universidad Tecnológica de Xicotepec de Juárez (UTXJ)."
+      ]
+    }
+  ]
+}
